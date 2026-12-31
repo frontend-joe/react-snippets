@@ -1,0 +1,53 @@
+.hold-btn {
+  --color-danger: #e5484d;
+  position: relative;
+  overflow: hidden;
+  width: 224px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid #16151c;
+  border-radius: 999px;
+  background: transparent;
+  color: #16151c;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: width 0.4s cubic-bezier(0.7, 0, 0.3, 1), border-color 0.2s,
+    scale 0.2s;
+}
+
+.hold-btn.done {
+  width: 160px;
+}
+
+.hold-btn .fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--color-danger);
+  color: #ffffff;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.3s;
+}
+
+.hold-btn.holding .fill {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--hold-time) linear;
+}
+
+.hold-btn.done .fill {
+  clip-path: inset(0 0 0 0);
+}
+
+.hold-btn.holding {
+  scale: 0.96;
+}
+
+.hold-btn:is(.holding, .done) {
+  border-color: var(--color-danger);
+}

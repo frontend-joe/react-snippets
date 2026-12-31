@@ -1,0 +1,79 @@
+.like-btn {
+  --color-like: #ff3b5c;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 32px 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #16151c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.like-btn .heart {
+  position: relative;
+  display: grid;
+}
+
+.like-btn .heart svg {
+  transition: fill 0.2s, color 0.2s;
+}
+
+.like-btn.liked .heart svg {
+  color: var(--color-like);
+  fill: var(--color-like);
+  animation: like-pop 0.45s;
+}
+
+.like-btn .heart::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 3px solid var(--color-like);
+  border-radius: 50%;
+  opacity: 0;
+  scale: 0;
+}
+
+.like-btn.liked .heart::after {
+  animation: like-ring 0.5s ease-out;
+}
+
+.like-btn .count {
+  overflow: hidden;
+  height: 30px;
+  line-height: 30px;
+}
+
+.like-btn .count span {
+  display: block;
+  animation: like-count 0.3s ease-out;
+}
+
+@keyframes like-pop {
+  40% {
+    scale: 1.4;
+  }
+}
+
+@keyframes like-ring {
+  from {
+    opacity: 1;
+    scale: 0.3;
+  }
+  to {
+    opacity: 0;
+    scale: 1.4;
+  }
+}
+
+@keyframes like-count {
+  from {
+    translate: 0 100%;
+  }
+}

@@ -1,0 +1,24 @@
+.frame-viewport {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.studio.hide-ui .frame-viewport {
+  padding: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgb(0 0 0 / 40%);
+}
+
+.frame-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}

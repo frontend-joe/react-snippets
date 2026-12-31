@@ -1,0 +1,62 @@
+.studio {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.studio-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-bottom: 1px solid #26252c;
+}
+
+.studio.hide-ui .studio-toolbar {
+  display: none;
+}
+
+.studio-toolbar .back {
+  color: #8a8799;
+  text-decoration: none;
+}
+
+.studio-toolbar .title {
+  flex: 1;
+  font-weight: 500;
+}
+
+.studio-toolbar .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.studio-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #24232a;
+  color: #c9c6d6;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.studio-toolbar button.on {
+  background: #8f44fd;
+  color: #ffffff;
+}
+
+.studio-toolbar kbd {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 10%);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}

@@ -1,0 +1,80 @@
+.copy {
+  --color-primary: #8f44fd;
+  position: relative;
+}
+
+.copy .tooltip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  translate: -50% 8px;
+  opacity: 0;
+  transition: opacity 0.2s, translate 0.3s;
+  pointer-events: none;
+}
+
+.copy .tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 7px solid transparent;
+  border-top-color: var(--color-primary);
+  translate: -50% 0;
+}
+
+.copy.copied .tooltip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 34px 0 28px;
+  border: 2px solid #16151c;
+  border-radius: 999px;
+  background: transparent;
+  color: #16151c;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.copy-btn .icon {
+  display: grid;
+}
+
+.copy-btn .icon svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s, scale 0.3s;
+}
+
+.copy-btn .icon svg:last-child,
+.copy.copied .copy-btn .icon svg:first-child {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.copy.copied .copy-btn .icon svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+
+.copy.copied .copy-btn {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}

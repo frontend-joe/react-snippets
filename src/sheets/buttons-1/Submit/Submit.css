@@ -1,0 +1,68 @@
+.submit-btn {
+  --color-primary: #8f44fd;
+  position: relative;
+  overflow: hidden;
+  width: 180px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #16151c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: width 0.4s cubic-bezier(0.7, 0, 0.3, 1), background 0.3s;
+}
+
+.submit-btn > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition: opacity 0.2s, scale 0.3s;
+}
+
+.submit-btn .text {
+  height: fit-content;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.submit-btn .spinner {
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgb(255 255 255 / 25%);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: submit-spin 0.7s linear infinite;
+}
+
+.submit-btn :is(.spinner, .check) {
+  opacity: 0;
+  scale: 0.5;
+}
+
+.submit-btn:not(.idle) {
+  width: 64px;
+}
+
+.submit-btn:not(.idle) .text {
+  opacity: 0;
+}
+
+.submit-btn.loading .spinner,
+.submit-btn.done .check {
+  opacity: 1;
+  scale: 1;
+}
+
+.submit-btn.done {
+  background: var(--color-primary);
+}
+
+@keyframes submit-spin {
+  to {
+    rotate: 360deg;
+  }
+}

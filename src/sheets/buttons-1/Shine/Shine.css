@@ -1,0 +1,38 @@
+.shine-btn {
+  --color-primary: #8f44fd;
+  position: relative;
+  overflow: hidden;
+  height: 64px;
+  padding: 0 44px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-primary), #5f1fd1);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+
+.shine-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 55%) 50%,
+    transparent 70%
+  );
+  translate: -100% 0;
+}
+
+.shine-btn:is(:hover, [data-hover])::after {
+  translate: 100% 0;
+  transition: translate 0.8s ease-in-out;
+}
+
+.shine-btn:is(:active, [data-press]) {
+  scale: 0.95;
+}

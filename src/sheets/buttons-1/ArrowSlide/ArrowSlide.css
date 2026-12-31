@@ -1,0 +1,47 @@
+.arrow-slide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 30px 0 38px;
+  border: 2px solid #16151c;
+  border-radius: 999px;
+  background: transparent;
+  color: #16151c;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: gap 0.3s, background 0.3s, color 0.3s;
+}
+
+.arrow-slide .icon {
+  position: relative;
+  overflow: hidden;
+  width: 24px;
+  height: 24px;
+}
+
+.arrow-slide svg {
+  position: absolute;
+  inset: 0;
+  transition: translate 0.35s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.arrow-slide svg:last-child {
+  translate: -100% 0;
+}
+
+.arrow-slide:is(:hover, [data-hover]) {
+  gap: 18px;
+  background: #16151c;
+  color: #ffffff;
+}
+
+.arrow-slide:is(:hover, [data-hover]) svg:first-child {
+  translate: 100% 0;
+}
+
+.arrow-slide:is(:hover, [data-hover]) svg:last-child {
+  translate: 0;
+}

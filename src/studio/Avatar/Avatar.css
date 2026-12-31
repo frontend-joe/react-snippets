@@ -1,0 +1,57 @@
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+}
+
+.avatar img,
+.avatar .initials {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar .initials {
+  background: var(--sheet-ink);
+  color: var(--sheet-bg);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.avatar .badge {
+  position: absolute;
+  right: -2px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sheet-bg);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 12%);
+  color: var(--sheet-accent);
+}
+
+.avatar .badge svg {
+  fill: currentColor;
+  animation: avatar-heartbeat 2.84s ease-in-out infinite;
+}
+
+@keyframes avatar-heartbeat {
+  0%,
+  12%,
+  30%,
+  100% {
+    scale: 1;
+  }
+  6% {
+    scale: 1.2;
+  }
+  18% {
+    scale: 1.14;
+  }
+}

@@ -1,0 +1,63 @@
+.layout {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.layout-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.layout-header p {
+  margin: 0 0 32px;
+  color: #8a8799;
+}
+
+.layout-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: #1e1d24;
+  border-radius: 12px;
+  box-shadow: 0 30px 40px rgb(0 0 0 / 16%);
+}
+
+.layout-list a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.layout-list a:hover {
+  background: #28262f;
+}
+
+.layout-list .swatch {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  border-radius: 6px;
+}
+
+.layout-list .swatch span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.layout-list .name {
+  flex: 1;
+}
+
+.layout-list .count {
+  color: #8a8799;
+  font-size: 14px;
+}

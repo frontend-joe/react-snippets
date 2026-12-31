@@ -1,0 +1,26 @@
+.press-down {
+  --color-primary: #8f44fd;
+  height: 64px;
+  padding: 0 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #16151c;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  translate: 0 -4px;
+  box-shadow: 0 8px 0 var(--color-primary);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+
+.press-down:is(:hover, [data-hover]) {
+  translate: 0 -6px;
+  box-shadow: 0 10px 0 var(--color-primary);
+}
+
+.press-down:is(:active, [data-press]) {
+  translate: 0 4px;
+  box-shadow: 0 0 0 var(--color-primary);
+}
