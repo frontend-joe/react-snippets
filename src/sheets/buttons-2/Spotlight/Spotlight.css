@@ -1,0 +1,36 @@
+.spotlight-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  position: relative;
+  overflow: hidden;
+  height: 64px;
+  padding: 0 40px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spotlight-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle 70px at var(--x) var(--y),
+    var(--color-primary),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.spotlight-btn span {
+  position: relative;
+}
+
+.spotlight-btn:is(:hover, [data-hover])::before {
+  opacity: 1;
+}

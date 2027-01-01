@@ -1,0 +1,78 @@
+.cart-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  position: relative;
+  overflow: hidden;
+  width: 196px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.3s, scale 0.15s;
+}
+
+.cart-btn :is(.label, .done) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.25s, translate 0.3s;
+}
+
+.cart-btn .done {
+  opacity: 0;
+  translate: 0 100%;
+}
+
+.cart-btn .cart {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin-top: -14px;
+  translate: -40px 0;
+}
+
+.cart-btn:not(.idle) .label {
+  opacity: 0;
+  translate: 0 -100%;
+}
+
+.cart-btn.adding .cart {
+  animation: cart-drive 0.9s cubic-bezier(0.6, 0, 0.4, 1) forwards;
+}
+
+.cart-btn.added {
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
+}
+
+.cart-btn.added .done {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.cart-btn:is(:active, [data-press]) {
+  scale: 0.96;
+}
+
+@keyframes cart-drive {
+  45% {
+    translate: 84px 0;
+    rotate: -8deg;
+  }
+  60% {
+    translate: 84px 0;
+    rotate: 0deg;
+  }
+  to {
+    translate: 220px 0;
+  }
+}

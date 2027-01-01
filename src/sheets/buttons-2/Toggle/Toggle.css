@@ -1,0 +1,37 @@
+.toggle-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  --knob: 48px;
+  position: relative;
+  width: 112px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#d2cee0, #3a3745);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.toggle-btn .knob {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: var(--knob);
+  height: 48px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 18%);
+  transition: left 0.4s cubic-bezier(0.3, 1.4, 0.6, 1), width 0.2s;
+}
+
+.toggle-btn:is(:active, [data-press]) {
+  --knob: 60px;
+}
+
+.toggle-btn.on {
+  background: var(--color-primary);
+}
+
+.toggle-btn.on .knob {
+  left: calc(100% - 6px - var(--knob));
+}

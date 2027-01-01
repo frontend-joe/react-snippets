@@ -110,8 +110,18 @@ const centreOf = (element, cell) => {
   return {
     x: (rect.left - cellRect.left + rect.width / 2) / scale,
     y: (rect.top - cellRect.top + rect.height / 2) / scale,
+    width: rect.width / scale,
+    height: rect.height / scale,
   };
 };
+
+const wanderPath = [
+  [-0.38, -0.2],
+  [0.36, 0.22],
+  [0.3, -0.24],
+  [-0.3, 0.24],
+  [0.05, 0.05],
+];
 
 const offCell = (from, cell) => {
   const width = cell.offsetWidth;
@@ -128,7 +138,7 @@ const offCell = (from, cell) => {
 
 const travelTime = (distance) => Math.min(Math.max(distance * 3, 600), 900);
 
-export const runDemo = async ({ cell, stage, cursor, delay, cycle, hold, signal }) => {
+export const runDemo = async ({ cell, stage, cursor, delay, cycle, hold, wander, signal }) => {
   const target =
     stage.querySelector("[data-demo-target]") ?? stage.querySelector("button");
   if (!target) return;
@@ -148,6 +158,15 @@ export const runDemo = async ({ cell, stage, cursor, delay, cycle, hold, signal 
       pointer.moveTo(outside.x, outside.y);
       cursor.classList.add("visible");
       await move(aim, travelTime(outside.distance));
+
+      if (wander) {
+        for (const [dx, dy] of wanderPath) {
+          await move(
+            { x: centre.x + dx * centre.width, y: centre.y + dy * centre.height },
+            520
+          );
+        }
+      }
       await sleep(450, signal);
 
       pointer.down();

@@ -1,0 +1,53 @@
+.send-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  height: 64px;
+  padding: 0 38px 0 32px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, scale 0.15s;
+}
+
+.send-btn .icon {
+  display: grid;
+  animation: send-return 0.4s ease-out;
+}
+
+.send-btn.sent .icon {
+  animation: send-fly 0.8s ease-in forwards;
+}
+
+.send-btn.sent {
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+}
+
+.send-btn:is(:active, [data-press]) {
+  scale: 0.95;
+}
+
+@keyframes send-fly {
+  30% {
+    translate: -4px 4px;
+  }
+  to {
+    translate: 80px -60px;
+    opacity: 0;
+  }
+}
+
+@keyframes send-return {
+  from {
+    translate: -40px 0;
+    opacity: 0;
+  }
+}

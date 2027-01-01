@@ -1,0 +1,45 @@
+.expand-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  width: 64px;
+  height: 64px;
+  padding: 0 0 0 19px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: width 0.45s cubic-bezier(0.7, 0, 0.3, 1), background 0.3s;
+}
+
+.expand-btn svg {
+  flex-shrink: 0;
+  transition: rotate 0.45s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.expand-btn span {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.expand-btn:is(:hover, [data-hover]) {
+  width: 166px;
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
+}
+
+.expand-btn:is(:hover, [data-hover]) svg {
+  rotate: 90deg;
+}
+
+.expand-btn:is(:hover, [data-hover]) span {
+  opacity: 1;
+  transition-delay: 0.15s;
+}

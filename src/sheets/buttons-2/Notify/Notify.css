@@ -1,0 +1,65 @@
+.notify-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+
+.notify-btn:is(:active, [data-press]) {
+  scale: 0.92;
+}
+
+.notify-btn .bell {
+  transform-origin: 50% 4px;
+  animation: notify-ring 0.8s ease-in-out;
+}
+
+.notify-btn .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border: 3px solid light-dark(#f2f0f7, #1c1b22);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
+  font-size: 13px;
+  font-weight: 700;
+  animation: notify-pop 0.4s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+@keyframes notify-ring {
+  15% {
+    rotate: 18deg;
+  }
+  30% {
+    rotate: -16deg;
+  }
+  45% {
+    rotate: 12deg;
+  }
+  60% {
+    rotate: -8deg;
+  }
+  75% {
+    rotate: 4deg;
+  }
+}
+
+@keyframes notify-pop {
+  from {
+    scale: 0;
+  }
+}

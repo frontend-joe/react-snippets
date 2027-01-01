@@ -1,0 +1,53 @@
+@property --gradient-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --gradient-edge {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #d2cee0;
+}
+
+.gradient-border {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  --gradient-edge: light-dark(#d2cee0, #3a3745);
+  height: 64px;
+  padding: 0 40px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(light-dark(#ffffff, #1c1b22), light-dark(#ffffff, #1c1b22))
+      padding-box,
+    linear-gradient(var(--gradient-edge), var(--gradient-edge)) border-box,
+    conic-gradient(
+        from var(--gradient-angle),
+        var(--color-primary),
+        #ff5ca8,
+        #ffb547,
+        #3dd6c6,
+        var(--color-primary)
+      )
+      border-box;
+  color: light-dark(#16151c, #f5f3f9);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: --gradient-edge 0.4s, scale 0.15s;
+}
+
+.gradient-border:is(:hover, [data-hover]) {
+  --gradient-edge: transparent;
+  animation: gradient-spin 1.6s linear infinite;
+}
+
+.gradient-border:is(:active, [data-press]) {
+  scale: 0.95;
+}
+
+@keyframes gradient-spin {
+  to {
+    --gradient-angle: 360deg;
+  }
+}

@@ -5,10 +5,10 @@
   width: 224px;
   height: 64px;
   padding: 0;
-  border: 2px solid #16151c;
+  border: 2px solid light-dark(#16151c, #f5f3f9);
   border-radius: 999px;
   background: transparent;
-  color: #16151c;
+  color: light-dark(#16151c, #f5f3f9);
   font-family: inherit;
   font-size: 22px;
   font-weight: 600;

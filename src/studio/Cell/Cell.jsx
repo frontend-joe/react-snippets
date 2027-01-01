@@ -21,6 +21,7 @@ export const Cell = ({ item, index, autoplay, cycle, stagger }) => {
       delay: index * stagger,
       cycle,
       hold: item.hold ?? 160,
+      wander: item.wander ?? false,
       signal: controller.signal,
     });
 
@@ -31,7 +32,9 @@ export const Cell = ({ item, index, autoplay, cycle, stagger }) => {
     <div className="cell" ref={cellRef}>
       <span className="cell-number">{pad(index + 1)}</span>
       <div className="cell-stage" ref={stageRef}>
-        <Snippet />
+        <div className="cell-snippet">
+          <Snippet />
+        </div>
       </div>
       <span className="cell-label">{label}</span>
       <svg className="cell-cursor" ref={cursorRef} viewBox="0 0 24 24">

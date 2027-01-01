@@ -1,0 +1,47 @@
+.follow-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 64px;
+  padding: 0 32px 0 26px;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, scale 0.15s;
+}
+
+.follow-btn .icon {
+  display: grid;
+}
+
+.follow-btn .icon svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s, scale 0.3s;
+}
+
+.follow-btn .icon svg:last-child,
+.follow-btn.following .icon svg:first-child {
+  opacity: 0;
+  scale: 0.4;
+}
+
+.follow-btn.following .icon svg:last-child {
+  opacity: 1;
+  scale: 1;
+}
+
+.follow-btn.following {
+  background: transparent;
+  color: var(--color-primary);
+}
+
+.follow-btn:is(:active, [data-press]) {
+  scale: 0.95;
+}

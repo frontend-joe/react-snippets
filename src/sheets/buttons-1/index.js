@@ -13,18 +13,27 @@ import { Copy } from "./Copy/Copy";
 
 export const buttons1 = {
   slug: "buttons-1",
-  title: "12 Button Interactions",
+  title: "12 React Buttons",
   kicker: "react-snippets",
   volume: "Part 01",
   keyword: "Buttons",
   format: "portrait",
   columns: 3,
   theme: {
-    bg: "#f2f0f7",
+    bg: "#ffffff",
+    tile: "#f2f0f7",
     ink: "#16151c",
     muted: "#8a869a",
     line: "#dcd8e6",
     accent: "#8f44fd",
+  },
+  darkTheme: {
+    bg: "#121117",
+    tile: "#1c1b22",
+    ink: "#f5f3f9",
+    muted: "#8a869a",
+    line: "#2a2833",
+    accent: "#c4a8ff",
   },
   demo: { cycle: 5200, stagger: 380 },
   items: [

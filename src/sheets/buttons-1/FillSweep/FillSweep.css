@@ -1,6 +1,6 @@
 .fill-sweep {
-  --color-primary: #8f44fd;
-  --color-ink: #16151c;
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  --color-ink: light-dark(#16151c, #f5f3f9);
   --sweep: background-size 0.4s cubic-bezier(0.7, 0, 0.3, 1);
   height: 64px;
   padding: 0;
@@ -21,7 +21,8 @@
   padding: 0 44px;
   line-height: 64px;
   color: transparent;
-  background: linear-gradient(#ffffff, #ffffff) no-repeat right / 0% 100%,
+  background: linear-gradient(light-dark(#ffffff, #16151c), light-dark(#ffffff, #16151c))
+      no-repeat right / 0% 100%,
     var(--color-ink);
   -webkit-background-clip: text;
   background-clip: text;

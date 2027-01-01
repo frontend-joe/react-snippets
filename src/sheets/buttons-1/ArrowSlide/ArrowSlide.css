@@ -4,10 +4,10 @@
   gap: 12px;
   height: 64px;
   padding: 0 30px 0 38px;
-  border: 2px solid #16151c;
+  border: 2px solid light-dark(#16151c, #f5f3f9);
   border-radius: 999px;
   background: transparent;
-  color: #16151c;
+  color: light-dark(#16151c, #f5f3f9);
   font-family: inherit;
   font-size: 22px;
   font-weight: 600;
@@ -34,8 +34,8 @@
 
 .arrow-slide:is(:hover, [data-hover]) {
   gap: 18px;
-  background: #16151c;
-  color: #ffffff;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
 }
 
 .arrow-slide:is(:hover, [data-hover]) svg:first-child {

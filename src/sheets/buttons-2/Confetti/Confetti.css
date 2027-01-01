@@ -1,0 +1,50 @@
+.confetti-btn {
+  position: relative;
+  height: 64px;
+  padding: 0 40px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+
+.confetti-btn:is(:active, [data-press]) {
+  scale: 0.92;
+}
+
+.confetti-btn .burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti-btn .burst i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 6px;
+  margin: -3px 0 0 -5px;
+  border-radius: 2px;
+  background: var(--color);
+  animation: confetti 0.8s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes confetti {
+  from {
+    transform: rotate(var(--angle)) translateY(-16px) rotate(0deg) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--angle)) translateY(calc(var(--distance) * -1))
+      rotate(240deg) scale(0.4);
+    opacity: 0;
+  }
+}

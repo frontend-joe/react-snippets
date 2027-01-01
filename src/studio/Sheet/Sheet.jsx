@@ -1,22 +1,26 @@
 import { Bookmark, MessageCircle } from "lucide-react";
-import { Avatar } from "../Avatar/Avatar";
 import { Cell } from "../Cell/Cell";
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle";
 import { brand } from "../brand";
 import "./Sheet.css";
 
-export const Sheet = ({ sheet, format, autoplay }) => {
-  const { theme, demo = {} } = sheet;
+export const Sheet = ({ sheet, format, autoplay, dark, onToggleDark }) => {
+  const { demo = {} } = sheet;
+  const theme = dark ? sheet.darkTheme : sheet.theme;
 
   return (
     <section
-      className={`sheet ${format}`}
+      className={`sheet ${format} ${dark ? "dark" : ""}`}
       style={{
         "--sheet-bg": theme.bg,
         "--sheet-ink": theme.ink,
         "--sheet-muted": theme.muted,
         "--sheet-line": theme.line,
+        "--sheet-tile": theme.tile,
         "--sheet-accent": theme.accent,
         "--sheet-columns": sheet.columns,
+        "--sheet-snippet-scale": sheet.snippetScale ?? 1,
+        "--sheet-label-size": `${sheet.labelSize ?? 22}px`,
       }}
     >
       <header className="sheet-header">
@@ -27,13 +31,7 @@ export const Sheet = ({ sheet, format, autoplay }) => {
             {brand.handle}
           </p>
         </div>
-        <div className="aside">
-          <p>
-            made with
-            <span>bare love</span>
-          </p>
-          <Avatar />
-        </div>
+        <ThemeToggle dark={dark} onToggle={onToggleDark} />
       </header>
 
       <div className="sheet-grid">
@@ -51,12 +49,12 @@ export const Sheet = ({ sheet, format, autoplay }) => {
 
       <footer className="sheet-footer">
         <span className="cta">
-          <MessageCircle size={28} strokeWidth={2} />
+          <MessageCircle size={24} strokeWidth={2} />
           Comment <strong>{sheet.keyword}</strong> for the code
         </span>
         <span className="save">
           Save for later
-          <Bookmark size={28} strokeWidth={2} />
+          <Bookmark size={24} strokeWidth={2} />
         </span>
       </footer>
     </section>

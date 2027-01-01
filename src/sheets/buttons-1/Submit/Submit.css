@@ -1,5 +1,5 @@
 .submit-btn {
-  --color-primary: #8f44fd;
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
   position: relative;
   overflow: hidden;
   width: 180px;
@@ -7,8 +7,8 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #16151c;
-  color: #ffffff;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
   font-family: inherit;
   font-size: 22px;
   font-weight: 600;
@@ -32,8 +32,8 @@
 .submit-btn .spinner {
   width: 26px;
   height: 26px;
-  border: 3px solid rgb(255 255 255 / 25%);
-  border-top-color: #ffffff;
+  border: 3px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-top-color: currentColor;
   border-radius: 50%;
   animation: submit-spin 0.7s linear infinite;
 }
@@ -59,6 +59,7 @@
 
 .submit-btn.done {
   background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
 }
 
 @keyframes submit-spin {

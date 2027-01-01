@@ -1,0 +1,46 @@
+.theme-switch {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: light-dark(#ffffff, #23212b);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 10%);
+  color: #f5a524;
+  cursor: pointer;
+  transition: background 0.4s, color 0.4s, scale 0.15s;
+}
+
+.theme-switch svg {
+  grid-area: 1 / 1;
+  transition: rotate 0.5s cubic-bezier(0.7, 0, 0.3, 1), scale 0.5s,
+    opacity 0.3s;
+}
+
+.theme-switch svg:last-child,
+.theme-switch.dark svg:first-child {
+  opacity: 0;
+  scale: 0.3;
+  rotate: -90deg;
+}
+
+.theme-switch.dark svg:first-child {
+  rotate: 90deg;
+}
+
+.theme-switch.dark svg:last-child {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+
+.theme-switch.dark {
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+}
+
+.theme-switch:is(:active, [data-press]) {
+  scale: 0.9;
+}

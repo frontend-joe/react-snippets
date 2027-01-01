@@ -1,0 +1,25 @@
+.glow-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  height: 64px;
+  padding: 0 48px;
+  border: 0;
+  border-radius: 999px;
+  background: light-dark(#16151c, #f5f3f9);
+  color: light-dark(#ffffff, #16151c);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s, scale 0.15s;
+}
+
+.glow-btn:is(:hover, [data-hover]) {
+  background: var(--color-primary);
+  color: light-dark(#ffffff, #16151c);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 25%, transparent),
+    0 8px 36px 6px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+.glow-btn:is(:active, [data-press]) {
+  scale: 0.95;
+}

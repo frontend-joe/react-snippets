@@ -1,0 +1,27 @@
+.soft-btn {
+  --color-primary: light-dark(#8f44fd, #c4a8ff);
+  --color-surface: light-dark(#f2f0f7, #1c1b22);
+  --color-dark: light-dark(#d4cfe0, #050408);
+  --color-light: light-dark(#ffffff, #25232d);
+  height: 64px;
+  padding: 0 48px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 8px 8px 18px var(--color-dark), -8px -8px 18px var(--color-light);
+  color: #8a869a;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 0.25s, color 0.25s;
+}
+
+.soft-btn:is(:hover, [data-hover]) {
+  color: light-dark(#16151c, #f5f3f9);
+}
+
+.soft-btn:is(:active, [data-press]) {
+  box-shadow: inset 6px 6px 12px var(--color-dark), inset -6px -6px 12px var(--color-light);
+  color: var(--color-primary);
+}

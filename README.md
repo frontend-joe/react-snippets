@@ -60,10 +60,16 @@ sets next to the real ones:
 Click, pointer and mouse handlers fire as normal. The cursor aims at the
 first `button` in the cell, or at an element with `data-demo-target`. Set
 `hold: 1300` on an item to keep the button pressed for longer, or
-`demo: false` to leave it out of autoplay.
+`wander: true` to move the cursor around the button before it clicks
+(useful when the effect follows the pointer), or `demo: false` to leave it
+out of autoplay.
 
 ## Add a sheet
 
 1. Copy `src/sheets/buttons-1` to a new folder and change its `index.js`
    (slug, title, theme, columns and items).
 2. Add it to `src/sheets/index.js`.
+
+A sheet can reuse another sheet's snippets by importing them, as
+`buttons-2` does with `buttons-1`. For denser grids, set `snippetScale`
+(e.g. `0.78`) to draw every snippet smaller.
